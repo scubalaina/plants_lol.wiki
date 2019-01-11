@@ -6,6 +6,7 @@ This guide applies to sequence data that meets the following conditions:
 * already demultiplexed
 * adaptors and/or primers already removed
 
-## The steps
+
+# LET'S GO!
 [Step 1: Importing](https://github.com/scubalaina/plants_lol/wiki/Importing-(creating-that-darn-.qza))
-# Step 2: Denoising
+Step 2: Denoising
