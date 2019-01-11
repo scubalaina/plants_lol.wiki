@@ -8,20 +8,22 @@ Three types of files:
 2) the **reverse reads** for each sample in individual `fastq.gz` files per samples
 3) a comma-separated **"guide" file**
 
-### The guide file
+### The "guide" file
 This is basically substituting the "barcodes" file used when importing multiplexed reads. Even though your sample sequences are already demultiplexed, QIIME2 still needs a guide file to put together paired reads that belong together. For example, it needs to create some organized file structure that puts together sample1_forward.fastq.gz with sample1_reverse.fastq.gz that is separate from sample2_forward.fastq.gz and sample2_reverse.fastq.gz.
 
 **The basic format:**
+
 sample-id,absolute-filepath,direction
 
 **Example file:**
+
 sample-id,absolute-filepath,direction
 sample1,/home/alaina/plantproj/sequences/trial/sample1_R1.fastq.gz,forward
 sample1,/home/alaina/plantproj/sequences/trial/sample1_R2.fastq.gz,reverse
 sample2,/home/alaina/plantproj/sequences/trial/sample2_R1.fastq.gz,forward
 sample2,/home/alaina/plantproj/sequences/trial/sample2_R2.fastq.gz,reverse
 
-You can save this file with whatever name you like, but make sure it is `.csv` I saved it as **guide**
+You can save this file with whatever name you like, but make sure it is as a comma-separated file. I saved it as `guide`.
 
 
 ## Folder structure for running the command
