@@ -9,7 +9,7 @@ Three types of files:
 3) a comma-separated **"guide" file**
 
 ### The guide file
-This is basically substituting the "barcodes" file used when importing multiplexed reads. QIIME2 still needs a guide file to figure out which paired reads belong to which sample. For example, it needs to create some organized file structure that puts together sample1_forward.fastq.gz with sample1_reverse.fastq.gz that is separate from sample2_forward.fastq.gz and sample2_reverse.fastq.gz.
+This is basically substituting the "barcodes" file used when importing multiplexed reads. Even though your sample sequences are already demultiplexed, QIIME2 still needs a guide file to put together paired reads that belong together. For example, it needs to create some organized file structure that puts together sample1_forward.fastq.gz with sample1_reverse.fastq.gz that is separate from sample2_forward.fastq.gz and sample2_reverse.fastq.gz.
 
 **The basic format:**
 sample-id,absolute-filepath,direction
