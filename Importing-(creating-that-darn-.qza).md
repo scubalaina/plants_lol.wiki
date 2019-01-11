@@ -11,7 +11,7 @@ Three types of files:
 ### The "guide" file
 This is basically substituting the "barcodes" file used when importing multiplexed reads. Even though your sample sequences are already demultiplexed, QIIME2 still needs a guide file to put together paired reads that belong together. For example, it needs to create some organized file structure that puts together sample1_forward.fastq.gz with sample1_reverse.fastq.gz that is separate from sample2_forward.fastq.gz and sample2_reverse.fastq.gz.
 
-**The basic format:**
+**Basic format:**
 
 sample-id,absolute-filepath,direction
 
@@ -29,15 +29,21 @@ You can save this file with whatever name you like, but make sure it is as a com
 ## Folder structure for running the command
 As long as the absolute filepath is correct, I'm sure it doesn't matter where your reads are, but I'm just gonna tell you what I did anyway.
 
-My reads were located in the same folder that the guide was and I called the folder **trial**
-sample1_R1.fastq.gz, sample1_R2.fastq.gz, sample2_R1.fastq.gz, sample2_R2.fastq.gz, guide
+My reads were located in the same directory that the guide was and I called the directory **trial**
+
+`$ ls trial/`
+
+`sample1_R1.fastq.gz, sample1_R2.fastq.gz, sample2_R1.fastq.gz, sample2_R2.fastq.gz, guide`
 
 ## Command to run the import
+In this `trial` directory, I ran the following command:
 
 `qiime tools import --type SampleData[PairedEndSequencesWithQuality] --input-path guide --output-path plant_demux.qza --input-format PairedEndFastqManifestPhred33`
 
-First, `qiime tools import` is the function. The rest are options. I'll go through each option.
-`--type` refers to the types of sequences. You can type `qiime tools import --show-importable-types` and it will display the different options you can type. 
+The core function is `qiime tools import`. 
+The rest are options - I think `input-format` is optional but the rest are mandatory. Here's some deets on the options I specified.
+
+* `--type` refers to the types of sequences. You can type `qiime tools import --show-importable-types` and it will display the different options you can type. 
 In this case, I used `--type SampleData[PairedEndSequencesWithQuality]`
 
 * `--input-path` refers to the guide file you made. `--input-path guide`
