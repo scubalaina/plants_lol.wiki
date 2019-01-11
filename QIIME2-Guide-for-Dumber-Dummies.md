@@ -9,4 +9,5 @@ This guide applies to sequence data that meets the following conditions:
 
 # LET'S GO!
 [Step 1: Importing](https://github.com/scubalaina/plants_lol/wiki/Step-1:-Importing-sequence-data)
+
 [Step 2: Denoising](https://github.com/scubalaina/plants_lol/wiki/Step-2:-Denoising)
