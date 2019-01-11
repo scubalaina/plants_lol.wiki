@@ -1,4 +1,4 @@
-## A step-by-step guide from semi-processed paired-end reads to that feature table!
+A step-by-step guide from semi-processed paired-end reads to that feature table!
 
 ### Input data notes
 This guide applies to sequence data that meets the following conditions:
