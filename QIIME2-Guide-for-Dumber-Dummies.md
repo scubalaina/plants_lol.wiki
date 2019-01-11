@@ -1,6 +1,6 @@
 **From** demultiplexed, "clean" paired-end reads **to** a feature table!
 
-### Input data notes
+### Input data requirements
 This guide applies to sequence data that meets the following conditions:
 * paired-end reads
 * already demultiplexed
