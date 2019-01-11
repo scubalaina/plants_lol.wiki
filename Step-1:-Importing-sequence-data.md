@@ -50,4 +50,7 @@ In this case, I used `--type SampleData[PairedEndSequencesWithQuality]`
 * `--output-path` refers to the magical `.qza` output file that contains this organization of files which QIIME2 needs for downstream steps. In this case, I called the output file `plant_demux.qza` Demux refers to that the samples are demultiplexed.
 * `--input-format` refers to the "format" of the data you are importing. You can view the different permissible "formats" by typing `qiime tools import --show-importable-formats` NOTE: a lot of tutorials call this option `--source-format` That is not the name of an option for the most recent version of QIIME2. Trust me, I've tried it.
 
-## Now you can happily move on to denoising !
+### The output
+You get a single `.qza` file. I called mine `plant_demux.qza`.
+
+## Now you can happily move on to [denoising](https://github.com/scubalaina/plants_lol/wiki/Step-2:-Denoising)!
