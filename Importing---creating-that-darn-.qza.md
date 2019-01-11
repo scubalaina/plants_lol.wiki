@@ -1,1 +1,0 @@
-## The official guide of QIIME2 even admits this is the must frustrating part of the entire pipeline. But we are brave and persistent!
