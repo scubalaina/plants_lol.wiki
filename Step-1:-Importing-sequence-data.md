@@ -46,7 +46,7 @@ The rest are options - I think `input-format` is optional but the rest are manda
 * `--type` refers to the types of sequences. You can type `qiime tools import --show-importable-types` and it will display the different options you can type. 
 In this case, I used `--type SampleData[PairedEndSequencesWithQuality]`
 
-* `--input-path` refers to the guide file you made. `--input-path guide`
+* `--input-path` refers to the guide file you made. In my case, `--input-path guide`.
 * `--output-path` refers to the magical `.qza` output file that contains this organization of files which QIIME2 needs for downstream steps. In this case, I called the output file `plant_demux.qza` Demux refers to that the samples are demultiplexed.
 * `--input-format` refers to the "format" of the data you are importing. You can view the different permissible "formats" by typing `qiime tools import --show-importable-formats` NOTE: a lot of tutorials call this option `--source-format` That is not the name of an option for the most recent version of QIIME2. Trust me, I've tried it.
 
