@@ -2,7 +2,7 @@ The official guide of QIIME2 even admits this is the must frustrating part of th
 
 ## What you need to import
 
-Three types of files to get going:
+Three types of files:
 
 1) the **forward reads** for each sample in individual `.fastq.gz` files per sample
 2) the **reverse reads** for each sample in individual `fastq.gz` files per samples
