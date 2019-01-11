@@ -2,20 +2,22 @@ The official guide of QIIME2 even admits this is the must frustrating part of th
 
 ## What you need to import
 
-Three types of files:
+**Three types of files:**
 
 1) the **forward reads** for each sample in individual `.fastq.gz` files per sample
 2) the **reverse reads** for each sample in individual `fastq.gz` files per samples
 3) a comma-separated **"guide" file**
 
-### The "guide" file
+
+**The "guide" file**
+
 This is basically substituting the "barcodes" file used when importing multiplexed reads. Even though your sample sequences are already demultiplexed, QIIME2 still needs a guide file to put together paired reads that belong together. For example, it needs to create some organized file structure that puts together sample1_forward.fastq.gz with sample1_reverse.fastq.gz that is separate from sample2_forward.fastq.gz and sample2_reverse.fastq.gz.
 
-**Basic format:**
+_Basic guide file format_
 
 sample-id,absolute-filepath,direction
 
-**Example file:**
+_Example guide file_
 
 sample-id,absolute-filepath,direction
 sample1,/home/alaina/plantproj/sequences/trial/sample1_R1.fastq.gz,forward
@@ -29,11 +31,9 @@ You can save this file with whatever name you like, but make sure it is as a com
 ## Folder structure for running the command
 As long as the absolute filepath is correct, I'm sure it doesn't matter where your reads are, but I'm just gonna tell you what I did anyway.
 
-My reads were located in the same directory that the guide was and I called the directory **trial**
+My reads were located in the same directory that the guide was and I called the directory `trial`. Here are the contents:
 
-`$ ls trial/`
-
-`sample1_R1.fastq.gz, sample1_R2.fastq.gz, sample2_R1.fastq.gz, sample2_R2.fastq.gz, guide`
+`sample1_R1.fastq.gz  sample1_R2.fastq.gz  sample2_R1.fastq.gz  sample2_R2.fastq.gz  guide`
 
 ## Command to run the import
 In this `trial` directory, I ran the following command:
