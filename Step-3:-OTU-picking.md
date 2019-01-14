@@ -76,4 +76,6 @@ Input: feature-table.biom, which had been generated just before. (_feature-table
 
 Output: tab-separated table (i.e. _97denovo_otu_counts_table.tsv_)
 
-``` biom convert -i feature-table.biom -o 97denovo)otu_counts_table.tsv --to-tsv ```
+``` 
+biom convert -i feature-table.biom -o 97denovo)otu_counts_table.tsv --to-tsv 
+```
