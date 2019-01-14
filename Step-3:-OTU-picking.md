@@ -14,6 +14,7 @@ There are a few methods to pick OTUs available on QIIME2 (more details [here](ht
 
 ### 1 . Selecting a method
 Each method has their pros and cons, requirements and exceptions. I recommend reading the [tutorial](http://qiime.org/tutorials/otu_picking.html) when deciding what's best for your data. 
+If you decide to use a method that requires a database, see some instructions for importing a database [here](https://github.com/scubalaina/plants_lol/wiki/Importing-a-reference-database).
 But I'm going to justify to you why I used *_de novo_* OTU clustering.
 * Minimize sequence data loss. My samples come from a relatively "novel" or "uncharacterized" environment in terms of its microbiome (i.e. not all bacteria from my samples have been previously isolated and sequenced). Thus, many of the sequences in these samples may not align with reference sequences and will be discarded from further analyses if using the *closed-reference* method. So I could use the *open-reference* or *de novo* method.
 * Enhanced OTU quality. Based on my fuzzy understanding, clustering those that don't match references together could skew the overall clustering. Thus, clustering everything equally minimizes the bias of clustering some to a reference and some not. I'm wording this poorly because my understanding is limited, but here's some [literature](https://peerj.com/articles/1487/) justifying _de novo_ clustering over using reference sequences.
