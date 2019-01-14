@@ -7,7 +7,18 @@ There are a few [tools and approaches](https://docs.qiime2.org/2018.11/tutorials
 In the case of my data, this corresponds to the `plant_demux.qza` file. Aka whatever file you generated from the importing step.
 
 ### The command
-`qiime dada2 denoise-paired --i-demultiplexed-seqs plant_demux.qza --p-trim-left-f 10 --p-trim-left-r 10 --p-trunc-len-f 200 --p-trunc-len-r 200 --p-max-ee 2.0 --p-chimera-method consensus --p-n-threads 8 --o-table plant_table.qza --o-representative-sequences plant-rep-seqs.qza --o-denoising-stats plant-denoising-stats.qza --verbose`
+```
+qiime dada2 denoise-paired --i-demultiplexed-seqs plant_demux.qza \
+--p-trim-left-f 10 --p-trim-left-r 10 \
+--p-trunc-len-f 200 --p-trunc-len-r 200 \
+--p-max-ee 2.0 \
+--p-chimera-method consensus \
+--p-n-threads 8 \
+--o-table plant_table.qza \
+--o-representative-sequences plant-rep-seqs.qza \
+--o-denoising-stats plant-denoising-stats.qza \
+--verbose
+```
 
 **The options**
 Honestly, it might be best to just type `qiime dada2 denoise-paired` and read the official description of the options. But if you're feeling lazy, feel free to read my descriptions and rationale for choosing certain specifications.
