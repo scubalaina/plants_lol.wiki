@@ -79,3 +79,6 @@ Output: tab-separated table (i.e. _97denovo_otu_counts_table.tsv_)
 ``` 
 biom convert -i feature-table.biom -o 97denovo)otu_counts_table.tsv --to-tsv 
 ```
+
+Now you have a table with the counts of sequences belonging to each OTU in each sample! 
+You can then begin [multivariate analyses](https://sites.google.com/site/mb3gustame/home/why-multivariate-analysis). WOOOOO! 
