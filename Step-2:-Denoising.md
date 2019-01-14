@@ -27,6 +27,7 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs plant_demux.qza \
 ```
 
 **The options**
+
 Honestly, it might be best to just type `qiime dada2 denoise-paired` and read the official description of the options. But if you're feeling lazy, feel free to read my descriptions and rationale for choosing certain specifications.
 * `--i-demultiplexed-seqs` (_required_) refers to that `.qza` file you generated when you imported. In my case, the `plant_demux.qza`
 * `--p-trim-left-f` (_optional_) means that you will provide (`p`) or specify the number of bases to be trimmed (`trim`) from the beginning (`left`) of the forward (`f`) sequence. In my case, 10 basepairs.
