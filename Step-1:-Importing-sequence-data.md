@@ -38,7 +38,9 @@ My reads were located in the same directory that the guide was and I called the 
 ## Command to run the import
 In this `trial` directory, I ran the following command:
 
-`qiime tools import --type SampleData[PairedEndSequencesWithQuality] --input-path guide --output-path plant_demux.qza --input-format PairedEndFastqManifestPhred33`
+```
+qiime tools import --type SampleData[PairedEndSequencesWithQuality] --input-path guide --output-path plant_demux.qza --input-format PairedEndFastqManifestPhred33
+```
 
 The core function is `qiime tools import`. 
 The rest are options - I think `input-format` is optional but the rest are mandatory. Here's some deets on the options I specified.
