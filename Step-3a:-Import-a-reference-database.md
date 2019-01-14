@@ -12,7 +12,8 @@ LOOOOOOL L000000L. This is tricky. Stay tuned.
 The following command DID NOT work for me:
 ```qiime tools import --type SampleData[Sequences] --input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna --output-path silva132_97_alignment.qza --input-format AlignedDNAFASTAFormat```
 I got this error message:
-```Exception: No transformation from <class 'q2_types.feature_data._format.AlignedDNAFASTAFormat'> to <class 'qiime2.plugin.model.directory_format.QIIME1DemuxDirFmt'>
+```
+Exception: No transformation from <class 'q2_types.feature_data._format.AlignedDNAFASTAFormat'> to <class 'qiime2.plugin.model.directory_format.QIIME1DemuxDirFmt'>
 
 An unexpected error has occurred:
 
