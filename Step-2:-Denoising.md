@@ -3,8 +3,14 @@ Now we're going to "denoise" the sequence data. Basically remove and trim sequen
 There are a few [tools and approaches](https://docs.qiime2.org/2018.11/tutorials/overview/#denoising-and-clustering) to denoise your data using QIIME2. I used the tool DADA2.
 
 ### The input
-`.qza` file
+*`.qza` file*
 In the case of my data, this corresponds to the `plant_demux.qza` file. Aka whatever file you generated from the importing step.
+
+## The output
+You'll get several files:
+* representative sequences - these "representative" sequences correspond to the unique sequences in the data. It's likely that several of the reads have identical sequences to each other. DADA2 clusters sequences that have identical sequences together and keeps one for downstream analyses.  
+* a table (`plant_table.qza`). This table contains a line for each unique sequence and the number of reads of that sequence in each sample. The columns are samples; the rows are unique (or representative) sequences.
+* denoising stats file (`plant-denoising-stats.qza`). This file contains information on how many sequences were filtered out, how many clustered together, etc.
 
 ### The command
 ```
@@ -34,3 +40,6 @@ Honestly, it might be best to just type `qiime dada2 denoise-paired` and read th
 * `--o-representative-sequences` This option is where you name the file containing the sequences that passed the trimming and truncation. I called this file `plant-rep-seqs.qza`.
 * `--o-denoising-stats` You guessed it! The file name you specify with this flag contains the denoising (`denoising`) statistics (`stats`) that were calculated when you did the quality trimming, etc. For example, which percentage or reads were discarded, the average quality score, etc.
 * `--verbose` (_optional_) I think this flag just means that you see that commands that are happening as they happen and are displayed as standard ouptut or `stdout`. Any errors that occur will be directed to the standard error or `stderr` stream.
+
+## The next step: [OTU picking](https://github.com/scubalaina/plants_lol/wiki/Step-3:-OTU-picking)
+Now that you have your "cleaned up", unique (representative) sequences, you can start to group them together into OTUs.
