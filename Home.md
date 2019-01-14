@@ -1,3 +1,5 @@
+## QIIME2 Guide for Dumber than Dummies
+
 **From** demultiplexed, "clean" paired-end reads **to** a feature table!
 
 ### Input data requirements
