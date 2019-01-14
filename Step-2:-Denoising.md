@@ -6,13 +6,13 @@ There are a few [tools and approaches](https://docs.qiime2.org/2018.11/tutorials
 *`.qza` file*
 In the case of my data, this corresponds to the `plant_demux.qza` file. Aka whatever file you generated from the importing step.
 
-## The output
+### The output
 You'll get several files:
 * representative sequences - these "representative" sequences correspond to the unique sequences in the data. It's likely that several of the reads have identical sequences to each other. DADA2 clusters sequences that have identical sequences together and keeps one for downstream analyses.  
 * a table (`plant_table.qza`). This table contains a line for each unique sequence and the number of reads of that sequence in each sample. The columns are samples; the rows are unique (or representative) sequences.
 * denoising stats file (`plant-denoising-stats.qza`). This file contains information on how many sequences were filtered out, how many clustered together, etc.
 
-### The command
+## The command
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs plant_demux.qza \
 --p-trim-left-f 10 --p-trim-left-r 10 \
