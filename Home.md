@@ -13,3 +13,6 @@ This guide applies to sequence data that meets the following conditions:
 [Step 1: Importing](https://github.com/scubalaina/plants_lol/wiki/Step-1:-Importing-sequence-data)
 
 [Step 2: Denoising](https://github.com/scubalaina/plants_lol/wiki/Step-2:-Denoising)
+
+[Step 3: OTU picking](https://github.com/scubalaina/plants_lol/wiki/Step-3:-OTU-picking)
+--- also [Importing a reference database](https://github.com/scubalaina/plants_lol/wiki/Importing-a-reference-database)
