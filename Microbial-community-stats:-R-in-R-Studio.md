@@ -33,3 +33,4 @@ The first input is the otu table which I had conveniently called `otus`.
 Then I set `center = FALSE` because "centering" the values would result in +/- values based on the average value of the column. I'm not explaining that well, but just know you need to set it to `FALSE`.
 
 Next, I set `scale = total_reads` . This tells the function to scale the values of each column by the values in the vector of that you created with the `colSums` function.
+
