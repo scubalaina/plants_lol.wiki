@@ -1,5 +1,3 @@
-# QIIME2 Guide for Dumber than Dummies
-
 **From** demultiplexed, "clean" paired-end reads **to** an OTU table!
 
 ### Input data requirements
