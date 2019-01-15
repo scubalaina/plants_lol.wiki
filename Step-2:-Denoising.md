@@ -1,4 +1,4 @@
-Now we're going to "denoise" the sequence data. Basically remove and trim sequences with questionable quality. I'm using QIIME2 's tutorial default cutoffs because this is all a trial. ;)
+Now we're going to "denoise" the sequence data. Basically remove and trim basepairs with questionable quality. I'm using quality score cutoffs and read length cutoffs as specified by my advisor. I'll ask why he chose those values... eventually...
 
 There are a few [tools and approaches](https://docs.qiime2.org/2018.11/tutorials/overview/#denoising-and-clustering) to denoise your data using QIIME2. I used the tool DADA2.
 
