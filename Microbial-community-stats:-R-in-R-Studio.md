@@ -10,6 +10,26 @@ feosif2sf  3         12        155
 ...so on
 ```
 
+But R does not like this one bit. First, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
+
+```
+sample_ID  asdlfjd2f feosif2sf  ...so on
+sample1    0         3       
+sample2    42        12
+sample3    2         155
+...so on
+```
+
+Next, you should add columns with your meta-data variables. For example:
+
+```
+sample_ID  asdlfjd2f feosif2sf  temperature  host
+sample1    0         3          cold         jellyfish
+sample2    42        12         cold         coral
+sample3    2         155        hot          jellyfish
+``` 
+These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
+
 ### 2. Importing the OTU table as a matrix
 
 I used R studio to import the dataset via the top left panel under "Environment" because I'm not savvy enough to use `read.csv()` to specify that the first column is variables. Another time. For now...
