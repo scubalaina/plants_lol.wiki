@@ -9,8 +9,8 @@ asdlfjd2f  0         42        2
 feosif2sf  3         12        155
 ...so on
 ```
-
-But R does not like this one bit. First, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
+The gibberish OTU ID is generated some weird way with QIIME2, idk man.
+R does not like this one bit. First, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
 
 ```
 sample_ID  asdlfjd2f feosif2sf  ...so on
@@ -47,16 +47,16 @@ _Rationale:_ Sample 1 might have 1000 reads, and sample 2 might have 500 reads. 
 
 I know, there are more efficient ways to do this, but  this honey badger dgaf.
 
-**First,** you need a vector containing the total number of reads in each sample, the sum of each column:
+**First,** you need a vector containing the total number of reads in each sample, the sum of each column. My first three columns are Sample_id, treatment, location. Since these values are not numbers, I need to specify which columns contain the values to be summed `otus[,4:7988]`.
 ```
-total_reads <- colSums(otus)
+total_reads <- colSums(otus[,4:7988])
 ```
 
 **Next,** you use the `scale` function to divide the values in the column by that column sum vector.
 ```
-norm_otus <- scale(otus, center = FALSE, scale = total_reads)
+norm_otus <- scale(otus[,4:7988], center = FALSE, scale = total_reads)
 ```
-Here's a little explanation.
+Here's a little explanation on this fuction.
 
 The first input is the otu table which I had conveniently called `otus`. 
 
@@ -64,7 +64,13 @@ Then I set `center = FALSE` because "centering" the values would result in +/- v
 
 Next, I set `scale = total_reads` . This tells the function to scale the values of each column by the values in the vector of that you created with the `colSums` function.
 
-**Then,** I created a distance matrix using the Bray-Curtis method. 
+**Because** I'm incompetent and didn't know how to replace these normalized values in my original table, I wrote this normalized matrix to a new `.csv` and then opened excel and copied over the sample IDs and factor columns.
+
+```
+write.csv(norm_otus, file = "plant_otus_normalized.csv")
+```
+
+**Then,** I created a distance matrix using the Bray-Curtis method using the file that had the normalized values and the environmental factors.
 
 _Rationale_ The main reason for Bray-Curtis versus other methods, as far as I can recall, is that this distance only looks at presence of OTUs shared between samples as a basis of dis/similarity. Meanwhile the Jaccard index takes into account *both* shared presences and absences of OTUs as a basis for dis/similarity. And as many of you know in ecology, just because we didn't _detect_ it, doesn't mean it's _not_ there. So it's a little more accurate to look at shared presence of organisms rather than both presence and absences.
 
@@ -76,5 +82,5 @@ library(vegan)
 otu_dis <- vegdist(norm_otus, method="bray")
 ```
 
-**Once** you have this distance matrix, you can do a lot.
+**Once** you have this distance matrix, you need to somehow replace . However, I am incompetent so 
 
