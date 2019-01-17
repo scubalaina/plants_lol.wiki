@@ -17,32 +17,36 @@ asdlfjd2f  0         42        2
 feosif2sf  3         12        155
 ...so on
 ```
+Save this file as whatever you like, but this tutorial explains how to import the table in R as a comma-separated file (`.csv`).
 
 ### 2. Importing the OTU table as a matrix
 
-I used R studio to import the dataset via the top left panel under "Environment" because I'm not savvy enough to use `read.csv()` to specify that the first column is variables. Another time. For now...
-
-I renamed the file "otus" because I am laaaaaazy.
+I named the file in R "otus" because I am laaaaaazy.
 ``` 
 setwd("/Users/alaina/Documents/1PhD/projects/Plants")
-otus <- (plant_otus_table)
+otus <- read.csv("plant_otus_qiime2.csv", sep = ",", header = TRUE, row.names = 1)
 ```
+`sep = ","` tells R columns were separated by commas in the file
+
+`header = TRUE` tells R that the first row corresponds to the name of the column (OTU_id, sample1, sample2, etc.)
+
+`row.names = 1` tells R that the first column corresponds to the name of the rows (the weirda$$ OTU id names)
 
 ### 3. Normalizing the data
 The OTU table contains counts of sequences belonging to each OTU in each sample. Because each sample may not have the same number of reads, you need to normalize these OTU counts to the total number of reads in the sample so that you can more accurately compare OTU composition between samples.
 
 _Rationale:_ Sample 1 might have 1000 reads, and sample 2 might have 500 reads. If there are 400 sequences of OTU:A in sample 1 and 400 in sample 2, they actually have drastically different composition (OTU:A comprises **40% ** of the sequences in sample 1 and **80%** of the sequences in sample 2).
 
-I know, there are more efficient ways to do this, but  this honey badger dgaf.
+I know, there are more efficient ways to do this, but this honey badger dgaf.
 
-**First,** you need a vector containing the total number of reads in each sample, the sum of each column. My first three columns are Sample_id, treatment, location. Since these values are not numbers, I need to specify which columns contain the values to be summed `otus[,4:7988]`.
+**First,** you need a vector containing the total number of reads in each sample, the sum of each column.
 ```
-total_reads <- colSums(otus[,4:7988])
+total_reads <- colSums(otus)
 ```
 
 **Next,** you use the `scale` function to divide the values in the column by that column sum vector.
 ```
-norm_otus <- scale(otus[,4:7988], center = FALSE, scale = total_reads)
+norm_otus <- scale(otus, center = FALSE, scale = total_reads)
 ```
 Here's a little explanation on this fuction.
 
@@ -57,7 +61,15 @@ Next, I set `scale = total_reads` . This tells the function to scale the values 
 ```
 write.csv(norm_otus, file = "plant_otus_normalized.csv")
 ```
-Next, you need to transpose the table. This file will look like this when opened in Excel or LibreOffice Calc:
+So now this file looks like dis:
+```
+OTU_ID    sample1   sample2   sample3 ...so on
+asdlfjd2f  0         0.42      0.2
+feosif2sf  0.3       0.12      0.155
+...so on
+```
+
+Next, you need to transpose the table so you can start doing stats and visualizations in R. There are ways to transpose via R, but I just opened the `.csv` file in Excel and copied it the whole shebang, then reopened a blank file and copy-transposed it there. And then saved this file `plant_norm_transposed.csv`. It should look like dis:
 
 ```
 sample_ID  asdlfjd2f feosif2sf  ...so on
@@ -67,13 +79,13 @@ sample3    0.2       0.155
 ...so on
 ```
 
-Next, you should add columns with your meta-data variables. For example:
+To do the fun stats and things, you need to add columns with your meta-data variables. For example:
 
 ```
-sample_ID  asdlfjd2f feosif2sf  temperature  host
-sample1    0         3          cold         jellyfish
-sample2    42        12         cold         coral
-sample3    2         155        hot          jellyfish
+sample_ID  season  location   asdlfjd2f feosif2sf  
+sample1    winter   Camelot    0         3         
+sample2    winter   Oz         42        12       
+sample3    spring   Camelot           2         155      
 ``` 
 These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
 
