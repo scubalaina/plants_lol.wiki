@@ -91,7 +91,7 @@ sample3    spring   Camelot    0.2       0.155
 ``` 
 These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
 
-
+### 3. Create a distance matrix for stats and figs
 **Then,** I created a distance matrix using the Bray-Curtis method using the file that had the normalized values and the environmental factors.
 
 _Rationale_ The main reason for Bray-Curtis versus other methods, as far as I can recall, is that this distance only looks at presence of OTUs shared between samples as a basis of dis/similarity. Meanwhile the Jaccard index takes into account *both* shared presences and absences of OTUs as a basis for dis/similarity. And as many of you know in ecology, just because we didn't _detect_ it, doesn't mean it's _not_ there. So it's a little more accurate to look at shared presence of organisms rather than both presence and absences.
