@@ -9,25 +9,14 @@ asdlfjd2f  0         42        2
 feosif2sf  3         12        155
 ...so on
 ```
-To prep the table file for R, first, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
+To prep the table file for R, first, get rid of that first line `# Constructed from biom file`. And get rid of any spaces in the headers.
 
 ```
-sample_ID  asdlfjd2f feosif2sf  ...so on
-sample1    0         3       
-sample2    42        12
-sample3    2         155
+OTU_ID    sample1   sample2   sample3 ...so on
+asdlfjd2f  0         42        2
+feosif2sf  3         12        155
 ...so on
 ```
-
-Next, you should add columns with your meta-data variables. For example:
-
-```
-sample_ID  asdlfjd2f feosif2sf  temperature  host
-sample1    0         3          cold         jellyfish
-sample2    42        12         cold         coral
-sample3    2         155        hot          jellyfish
-``` 
-These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
 
 ### 2. Importing the OTU table as a matrix
 
@@ -36,7 +25,7 @@ I used R studio to import the dataset via the top left panel under "Environment"
 I renamed the file "otus" because I am laaaaaazy.
 ``` 
 setwd("/Users/alaina/Documents/1PhD/projects/Plants")
-otus <- (plant_otus_with_variables)
+otus <- (plant_otus_table)
 ```
 
 ### 3. Normalizing the data
@@ -68,6 +57,26 @@ Next, I set `scale = total_reads` . This tells the function to scale the values 
 ```
 write.csv(norm_otus, file = "plant_otus_normalized.csv")
 ```
+Next, you need to transpose the table. This file will look like this when opened in Excel or LibreOffice Calc:
+
+```
+sample_ID  asdlfjd2f feosif2sf  ...so on
+sample1    0         0.3       
+sample2    0.42      0.12
+sample3    0.2       0.155
+...so on
+```
+
+Next, you should add columns with your meta-data variables. For example:
+
+```
+sample_ID  asdlfjd2f feosif2sf  temperature  host
+sample1    0         3          cold         jellyfish
+sample2    42        12         cold         coral
+sample3    2         155        hot          jellyfish
+``` 
+These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
+
 
 **Then,** I created a distance matrix using the Bray-Curtis method using the file that had the normalized values and the environmental factors.
 
