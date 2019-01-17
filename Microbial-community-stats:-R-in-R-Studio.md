@@ -104,5 +104,5 @@ library(vegan)
 otu_dis <- vegdist(norm_otus, method="bray")
 ```
 
-**Once** you have this distance matrix, you need to somehow replace . However, I am incompetent so 
+**Once** you have this distance matrix, you can run multivariate stats and other interesting things on your dataset. I have some examples [here](https://github.com/scubalaina/plants_lol/wiki/NDMS-and-ANOSIMS).
 
