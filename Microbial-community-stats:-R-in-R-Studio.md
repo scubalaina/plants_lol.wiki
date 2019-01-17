@@ -69,7 +69,9 @@ feosif2sf  0.3       0.12      0.155
 ...so on
 ```
 
-Next, you need to transpose the table so you can start doing stats and visualizations in R. There are ways to transpose via R, but I just opened the `.csv` file in Excel and copied it the whole shebang, then reopened a blank file and copy-transposed it there. And then saved this file `plant_norm_transposed.csv`. It should look like dis:
+Next, you need to transpose the table so you can start doing stats and visualizations in R. There are ways to transpose via R, but I just opened the `.csv` file in Excel and copied it the whole shebang, then reopened a blank file and copy-transposed it there. And then saved this file `plant_norm_transposed.csv`. I also renamed the first column from `OTU_ID` to `sample_id`.
+
+It should look like dis:
 
 ```
 sample_ID  asdlfjd2f feosif2sf  ...so on
