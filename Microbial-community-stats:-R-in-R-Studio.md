@@ -9,8 +9,7 @@ asdlfjd2f  0         42        2
 feosif2sf  3         12        155
 ...so on
 ```
-The gibberish OTU ID is generated some weird way with QIIME2, idk man.
-R does not like this one bit. First, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
+To prep the table file for R, first, get rid of that first line `# Constructed from biom file`. Then transpose the whole dang thing so it looks like dis:
 
 ```
 sample_ID  asdlfjd2f feosif2sf  ...so on
