@@ -85,9 +85,9 @@ To do the fun stats and things, you need to add columns with your meta-data vari
 
 ```
 sample_ID  season  location   asdlfjd2f feosif2sf  
-sample1    winter   Camelot    0         3         
-sample2    winter   Oz         42        12       
-sample3    spring   Camelot           2         155      
+sample1    winter   Camelot    0         0.3         
+sample2    winter   Oz         0.42      0.12       
+sample3    spring   Camelot    0.2       0.155      
 ``` 
 These factors (i.e. temperature, host) will overlay the data points in your plots. Now save this as whatever you like, but this web page will tell you how to import as if you've saved this file as a `.csv`. 
 
