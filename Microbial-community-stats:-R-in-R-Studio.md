@@ -6,4 +6,4 @@ Basically how to transform the [raw OTU count table](https://github.com/scubalai
 * Calculating a distance matrix
 
 ### [Step n: Some stats and visualizations.](https://github.com/scubalaina/plants_lol/wiki/NDMS-and-ANOSIMS)
-I called this "Step n" because who knows how many different steps and analyses I'm gonna run. The possibilities 
+I called this "Step n" because who knows how many different steps and analyses I'm gonna run. The possibilities ar endless!
