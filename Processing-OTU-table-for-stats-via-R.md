@@ -96,9 +96,10 @@ These factors (i.e. temperature, host) will overlay the data points in your plot
 
 _Rationale_ The main reason for Bray-Curtis versus other methods, as far as I can recall, is that this distance only looks at presence of OTUs shared between samples as a basis of dis/similarity. Meanwhile the Jaccard index takes into account *both* shared presences and absences of OTUs as a basis for dis/similarity. And as many of you know in ecology, just because we didn't _detect_ it, doesn't mean it's _not_ there. So it's a little more accurate to look at shared presence of organisms rather than both presence and absences.
 
-To calculate this distance matrix, I used the `vegan` package. If you don't have it already, you can install it.
+To calculate this distance matrix, I used the `vegan` package. If you don't have it already, you can install it. You'll also need to load in your normalized OTU table with the meta-data columns added. I called this matrix `norm_otus`.
 
 ```
+norm_otus <- read.csv("new_plant_otus_normalized_with_var.csv", sep = ",", header = TRUE)
 install.packages(vegan)
 library(vegan)
 otu_dis <- vegdist(norm_otus, method="bray")
