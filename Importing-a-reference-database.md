@@ -7,19 +7,20 @@ Here's the [link](https://www.arb-silva.de/no_cache/download/archive/qiime/) to 
 And then unzipped it with the command:
 `unzip SILVA_release_132.zip`
 
-### 2. Importing the database into QIIME2 .qza format
-LOOOOOOL L000000L. This is tricky. Stay tuned.
-The following command DID NOT work for me:
-```
-qiime tools import --type SampleData[Sequences] --input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna --output-path silva132_97_alignment.qza --input-format AlignedDNAFASTAFormat
-```
-I got this error message:
-```
-Exception: No transformation from <class 'q2_types.feature_data._format.AlignedDNAFASTAFormat'> to <class 'qiime2.plugin.model.directory_format.QIIME1DemuxDirFmt'>
+### 2. Importing the reference fasta file and taxonomy file into QIIME2 .qza format
 
-An unexpected error has occurred:
+**Reference sequences**
+```
+qiime tools import \
+--input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set/rep_set_16S_only/97/silva_132_97_16S.fna \
+--type SampleData[Sequences] \
+--output-path silva132_16S.qza 
+```
 
-  No transformation from <class 'q2_types.feature_data._format.AlignedDNAFASTAFormat'> to <class 'qiime2.plugin.model.directory_format.QIIME1DemuxDirFmt'>
-
-See above for debug info.
+**Reference taxonomy**
+```
+qiime tools import \
+--input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/taxonomy/16S_only/97/taxonomy_all_levels.txt \
+--output-path silva132_taxonomy.qza --type FeatureData[Taxonomy] \
+--input-format HeaderlessTSVTaxonomyFormat
 ```
