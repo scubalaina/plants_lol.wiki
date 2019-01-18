@@ -9,6 +9,6 @@ because I am too dumb for QIIME2's official "[QIIME2 for dummies](https://docs.q
 This guide requires that your data has already been demultiplexed and adaptors/primers have already been removed.
 
 ## 2. Analyzing OTU counts
-*[Microbial community data stats via R](https://github.com/scubalaina/plants_lol/wiki/Microbial-community-stats:-R-in-R-Studio)*
+[Microbial community data stats via R](https://github.com/scubalaina/plants_lol/wiki/Microbial-community-stats:-R-in-R-Studio)
 
 There's a million different ways to do this. Here's what I did because this is a personal diary!
