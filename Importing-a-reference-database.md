@@ -4,6 +4,7 @@ I wanted to work with an alignment based on sequences clustered at 97% because t
 ### 1. Downloading the database
 I used the most current ARB-SILVA database. Fun fact - I took one of my oral exams with Pelin Yilmaz - the leading author of one of the papers you cite when you use the SILVA database. ;) She was a kind exmaminer. 
 Here's the [link](https://www.arb-silva.de/no_cache/download/archive/qiime/) to the reference database I used. I downloaded the `SILVA_release_132.zip`. 
+
 And then unzipped it with the command:
 `unzip SILVA_release_132.zip`
 
