@@ -27,6 +27,7 @@ qiime tools import \
 ```
 
 **Reference alignment**
+Takes a LONG time
 ```
 qiime tools import\
 --input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna\
