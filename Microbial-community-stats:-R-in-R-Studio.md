@@ -5,5 +5,8 @@ Basically how to transform the [raw OTU count table](https://github.com/scubalai
 * Normalizing the OTU counts in a sample
 * Calculating a distance matrix
 
-### [Step n: Some stats and visualizations.](https://github.com/scubalaina/plants_lol/wiki/NDMS-and-ANOSIMS)
-I called this "Step n" because who knows how many different steps and analyses I'm gonna run. The possibilities ar endless!
+### Step n: Playing around
+I called this "Step n" because who knows how many different steps and analyses I'm gonna run. The possibilities are endless!
+Here's links to specific analyses:
+[NDMS and ANOSIMs](https://github.com/scubalaina/plants_lol/wiki/Playing-around:-NDMS-and-ANOSIMS)
+[Classification stuff](https://github.com/scubalaina/plants_lol/wiki/Playing-around:-Classification-analyses)
