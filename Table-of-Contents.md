@@ -1,4 +1,4 @@
-# QIIME things
+# QIIME2 things
 
 ## [QIIME2 Guide for Dumber Dummies](https://github.com/scubalaina/plants_lol/wiki/QIIME2-Guide-for-Dumber-Dummies)
 
@@ -11,7 +11,7 @@
 ### [Step 4: Classification](https://github.com/scubalaina/plants_lol/wiki/Step-4:-Classifying)
 
 
-**Other QIIME things:**
+**Other QIIME2 things:**
 
 **[Importing reference database](https://github.com/scubalaina/plants_lol/wiki/QIIME2:-Importing-a-reference-database)**
        
