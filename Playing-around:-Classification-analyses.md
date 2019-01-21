@@ -13,11 +13,11 @@ qiime taxa collapse \
 ### Making a stacked barplot
 Using `qiime taxa barplot` you can get the breakdown of sample composition at each level of taxonomy (numbered 1-15, where 1 is domain, 15 is like strain or something.) If you wanna focus on phyla, use level 2.
 
-The inputs: 
+**The inputs: **
 
-* OTU count table
+* OTU count table (output from the [OTU picking step](https://github.com/scubalaina/plants_lol/wiki/Step-3:-OTU-picking))
 
-* taxonomy output from running classification
+* taxonomy.qza output from [classifying the OTUs](https://github.com/scubalaina/plants_lol/wiki/Step-4:-Classifying)
 
 * metadata file - tsv file, not sure what it needs to contain. Mine had: feature-id, location, treatment. "feature-id" is KEY. otherwise qiime2 will not recognize the file.
 
