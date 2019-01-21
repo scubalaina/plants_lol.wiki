@@ -1,6 +1,30 @@
 Here's some analyses you can do with the classified OTUs. Have fun with this!
 
-Collapsing taxonomy info
-QIIME2 recommends doing this. Idk, I'm just gonna do it.
+Collapsing taxonomy info to phyla level because the full taxonomy might be too much!
 ```
-qiime 
+qiime taxa collapse \
+--i-table plants_18jan_denovo_97_table.qza \
+--i-taxonomy plants_classification.qza
+--p-level 2 \
+--o-collapsed-table plants_phyla_classification \
+--verbose
+```
+
+### Making a stacked barplot
+Using `qiime taxa barplot` you can get the breakdown of sample composition at each level of taxonomy (numbered 1-15, where 1 is domain, 15 is like strain or something.) If you wanna focus on phyla, use level 2.
+
+The inputs: 
+
+* OTU count table
+
+* taxonomy output from running classification
+
+* metadata file - tsv file, not sure what it needs to contain. Mine had: feature-id, location, treatment. "feature-id" is KEY. otherwise qiime2 will not recognize the file.
+
+```
+qiime taxa barplot \
+--i-table plants_18jan_denovo_97_table.qza \
+--i-taxonomy plants_taxonomy.qza \
+--m-metadata-file plants_metadata.tsv \
+--o-visualization plant_phyla_plots.qzv 
+```
