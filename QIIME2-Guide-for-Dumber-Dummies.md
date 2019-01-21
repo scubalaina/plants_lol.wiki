@@ -14,6 +14,7 @@ This guide applies to sequence data that meets the following conditions:
 
 [Step 3: OTU picking](https://github.com/scubalaina/plants_lol/wiki/Step-3:-OTU-picking)
 
+[Step 4: Classifying](https://github.com/scubalaina/plants_lol/wiki/Step-4:-Classification)
 
 Other:
 
