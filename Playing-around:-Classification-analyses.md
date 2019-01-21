@@ -19,7 +19,7 @@ Using `qiime taxa barplot` you can get the breakdown of sample composition at ea
 
 * taxonomy.qza output from [classifying the OTUs](https://github.com/scubalaina/plants_lol/wiki/Step-4:-Classifying)
 
-* metadata file - tsv file, not sure what it needs to contain. Mine had: feature-id, location, treatment. "feature-id" is KEY. otherwise qiime2 will not recognize the file.
+* metadata file - tsv file, not sure what it needs to contain. Mine had: feature-id, location, treatment. "feature-id" is KEY - otherwise qiime2 will not recognize the file.
 
 ```
 qiime taxa barplot \
@@ -28,3 +28,8 @@ qiime taxa barplot \
 --m-metadata-file plants_metadata.tsv \
 --o-visualization plant_phyla_plots.qzv 
 ```
+
+The output:
+a directory of visualizations. This folder has a `.csv` and a `.jsonp` file for each level of taxonomy. Not sure how to visualize the `.jsonp` file.... the `.csv` is basically the same output as "collapsing" the taxonomy to a certain level.
+
+For now, I'm gonna format the phyla-level counts for visualization in R... which is a bishhhhhhh to do, but tis life for now.
