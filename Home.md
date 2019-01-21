@@ -1,5 +1,6 @@
 A personal diary of how I'm navigating 16S community data from a plant experiment, but I figured it might be helpful to others and hopefully lead to the vocalizing of fewer expletives.
 
+Here's a table of contents to each page in the Wiki.
 
 ## 1. Processing sequence data via QIIME2
 **[QIIME2 Guide for Dumber Dummies](https://github.com/scubalaina/plants_lol/wiki/QIIME2-Guide-for-Dumber-Dummies)**
