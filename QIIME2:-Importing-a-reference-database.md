@@ -27,6 +27,7 @@ qiime tools import \
 ```
 
 **Reference alignment**
+
 Takes a LONG time
 ```
 qiime tools import\
