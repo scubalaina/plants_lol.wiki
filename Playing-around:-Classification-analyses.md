@@ -33,3 +33,19 @@ The output:
 a directory of visualizations. This folder has a `.csv` and a `.jsonp` file for each level of taxonomy. Not sure how to visualize the `.jsonp` file.... the `.csv` is basically the same output as "collapsing" the taxonomy to a certain level.
 
 For now, I'm gonna format the phyla-level counts for visualization in R... which is a bishhhhhhh to do, but tis life for now.
+
+### Running a phylogeny
+
+There are various [ways you can calculate a tree](https://forum.qiime2.org/t/q2-phylogeny-community-tutorial/4455) from you sequences. I'm just gonna show you what I did.
+
+**First, import a reference alignment.** 
+
+I explain this [here](https://github.com/scubalaina/plants_lol/wiki/QIIME2:-Importing-a-reference-database). But below, it is again:
+```
+qiime tools import\
+--input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna\
+--output-path silva132_97_aligned \
+--type FeatureData[AlignedSequence] \
+--input-format AlignedDNAFASTAFormat
+```
+
