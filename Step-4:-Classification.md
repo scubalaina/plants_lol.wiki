@@ -2,9 +2,12 @@ QIIME2 calls sequence classification: **feature classification**.
 It provides a few methods, including one that uses machine learning, to classify your sequences.
 I could get into the details, but for now you're gonna have to read for yourself [here](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0470-z).
 
-I chose the __classify-consensus-vsearch__ method. 1) Because it's fast. 2) Because there are potential error propagation that could occur with the machine-learning based classification - especially since most of these programs are largely biased toward human microbiome bugs. I'm just not a very trusting person.
+I chose the __classify-consensus-vsearch__ method. 
 
-Once you have a reference database imported, which you can find the wikipage for that [here](https://github.com/scubalaina/plants_lol/wiki/Importing-a-reference-database), you are basically ready to go.
+1) Because it's fast. 
+
+2) Because there are potential error propagation that could occur with the machine-learning based classification - especially since most of these programs are largely biased toward human microbiome bugs. I'm just not a very trusting person.
+
 
 ### The inputs
 * **Representative sequences** from the OTU clustering (I had called mine `denovo_97_rep-seqs.qza` from [Step 3](https://github.com/scubalaina/plants_lol/wiki/Step-3:-OTU-picking))
