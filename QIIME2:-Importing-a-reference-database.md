@@ -25,3 +25,12 @@ qiime tools import \
 --output-path silva132_taxonomy.qza --type FeatureData[Taxonomy] \
 --input-format HeaderlessTSVTaxonomyFormat
 ```
+
+**Reference alignment**
+```
+qiime tools import\
+--input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna\
+--output-path silva132_97_aligned \
+--type FeatureData[AlignedSequence] \
+--input-format AlignedDNAFASTAFormat
+```
