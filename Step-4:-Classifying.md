@@ -31,9 +31,11 @@ qiime feature-classifier classify-consensus-vsearch \
 * `--o-classification` the name of the file that the process will make. I called mine `plant_classification`
 
 ### The output
-A singular classification file that you'll need to unzip and convert.
+A table that contains an OTU ID and the corresponding classification. As per uge (ushe? uje?), this is generated as a `.qza` file so you need to "export" it.
 ```
 qiime tools export --input-plath plants_classification.qza --output-path plants_classified
 ```
-Then you get a file in the `plants_classified directory` called: `taxonomy.tsv`.
+Then you get a file in the `plants_classified` directory called: `taxonomy.tsv`.
 To minimize confusion for future analyses, I renamed this file `plants_taxonomy.tsv`. I work in a marine lab so just saying "plants" is specific enough. 
+
+With these classifications, you can do a million and one things - like build trees or create those famed stacked barplots. I'm working on a separate page for that 'ish'. 
