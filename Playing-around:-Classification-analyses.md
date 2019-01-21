@@ -39,7 +39,7 @@ For now, I'm gonna format the phyla-level counts for visualization in R... which
 There are various [ways you can calculate a tree](https://forum.qiime2.org/t/q2-phylogeny-community-tutorial/4455) from you sequences. I'm just gonna show you what I did.
 
 **First, import a reference alignment.** 
-
+Honestly, idk where I saw that I need a reference alignment - it makes sense to align against a reference, but 
 I explain this [here](https://github.com/scubalaina/plants_lol/wiki/QIIME2:-Importing-a-reference-database). But below, it is again:
 ```
 qiime tools import\
@@ -49,3 +49,6 @@ qiime tools import\
 --input-format AlignedDNAFASTAFormat
 ```
 
+**Next, align your sequences to the reference.**
+
+```
