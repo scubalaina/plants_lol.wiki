@@ -75,7 +75,7 @@ QIIME2 is pretty nifty here with their `core-metrics-phylogenetic` command. It n
 **The inputs:**
 
 * **OTU count table** - I had to re-import this after removing some contaminating sequences, but this is that frequency counts of OTUs in each sample `.qza` table.
-* **rooted phylogeny** - The output from the step above (.
+* **rooted phylogeny** - The output from the step above (Optional, rooting the phylogeny).
 * **sampling depth** - I recommend using the minimum number of reads in the samples you're keeping as this value. My negative controls only had like 300 reads, but we focused on keeping samples with at least 2000 reads, so I chose this as the "sampling depth" in this command.
 
 **The command:**
