@@ -37,7 +37,7 @@ qiime tools import\
 --input-format AlignedDNAFASTAFormat
 ```
 
-
+### Importing other "things"
 **Decontaminated sample sequences**
 
 I'm working with plants and often chloroplast rRNA gets amplified with the 16S primers, as well as mitochondrial rRNA. So I removed these sequences with [seqtk](https://github.com/lh3/seqtk). Anyway, QIIME2 only recognizes this file when it is `.qza`, so I have to re-import it. Here's the command for this:
@@ -48,19 +48,23 @@ qiime tools import \
 --output-path plants_clean_rep_seq
 ```
 
-**Decontaminated OTU counts**
+_**Decontaminated OTU counts**_
+
 I had to remove OTUs that corresponded to chloroplast and mitochondrial rRNA from the OTU counts table. And then I needed to convert this table from a `.tsv` to that `.qza` thing.
 
-First, you need to rename the `.tsv` to `.txt` (`mv file.tsv file.txt`).
+**First**, you need to rename the `.tsv` to `.txt` 
 
-Next, you need to convert the `.txt` to a `.biom` table:
+`mv file.tsv file.txt`
+
+
+**Next**, you need to convert the `.txt` to a `.biom` table:
 ```
 biom convert -i plants_clean_otu_counts.txt \
 -o plants_clean_otu_counts.biom \
 --table-type="OTU table" \
 --to-hdf5
 ```
-Then, you need to import the `.biom` file into qiime2 to get the `.qza` file:
+**Then**, you need to import the `.biom` file into qiime2 to get the `.qza` file:
 ```
 qiime tools import \
 --input-path /home/alaina/Desktop/Plants/qiime2/clean_otus \
