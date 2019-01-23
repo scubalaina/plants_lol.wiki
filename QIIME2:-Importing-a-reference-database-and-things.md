@@ -48,23 +48,23 @@ qiime tools import \
 --output-path plants_clean_rep_seq
 ```
 
-_**Decontaminated OTU counts**_
+**Decontaminated OTU counts**
 
 I had to remove OTUs that corresponded to chloroplast and mitochondrial rRNA from the OTU counts table. And then I needed to convert this table from a `.tsv` to that `.qza` thing.
 
-**First**, you need to rename the `.tsv` to `.txt` 
+1. First, you need to rename the `.tsv` to `.txt` 
 
 `mv file.tsv file.txt`
 
 
-**Next**, you need to convert the `.txt` to a `.biom` table:
+2. Next, you need to convert the `.txt` to a `.biom` table:
 ```
 biom convert -i plants_clean_otu_counts.txt \
 -o plants_clean_otu_counts.biom \
 --table-type="OTU table" \
 --to-hdf5
 ```
-**Then**, you need to import the `.biom` file into qiime2 to get the `.qza` file:
+3. Then, you need to import the `.biom` file into qiime2 to get the `.qza` file:
 ```
 qiime tools import \
 --input-path /home/alaina/Desktop/Plants/qiime2/clean_otus \
