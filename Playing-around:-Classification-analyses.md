@@ -85,5 +85,5 @@ qiime diversity core-metrics-phylogenetic --i-table plants_clean_otu_counts.qza 
 
 **The output:**
 
-*** a directory with lots of things** - these include distance matrices and pcoa plots among others. Up to you to decide what is useful. I focused on working with the `weighted_unifrac_distance_matrix.qza` and the `weighted_unifrac_pcoa_results.qza`
+* ** a directory with lots of things** - these include distance matrices and pcoa plots among others. Up to you to decide what is useful. I focused on working with the `weighted_unifrac_distance_matrix.qza` and the `weighted_unifrac_pcoa_results.qza`
 
