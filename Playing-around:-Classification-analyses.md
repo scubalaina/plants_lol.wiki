@@ -36,19 +36,54 @@ For now, I'm gonna format the phyla-level counts for visualization in R... which
 
 ### Running a phylogeny
 
-There are various [ways you can calculate a tree](https://forum.qiime2.org/t/q2-phylogeny-community-tutorial/4455) from you sequences. I'm just gonna show you what I did.
+There are various [ways you can calculate a tree](https://forum.qiime2.org/t/q2-phylogeny-community-tutorial/4455) from you sequences. I used fasttree because it's pretty accurate for how quick it is. So, I'm just gonna show you what I did.
 
-**First, import a reference alignment.** 
-Honestly, idk where I saw that I need a reference alignment - it makes sense to align against a reference, but 
-I explain this [here](https://github.com/scubalaina/plants_lol/wiki/QIIME2:-Importing-a-reference-database). But below, it is again:
+**First,** you run an alignment with [mafft](https://mafft.cbrc.jp/alignment/software/).
 ```
-qiime tools import\
---input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set_aligned/97/97_alignment.fna\
---output-path silva132_97_aligned \
---type FeatureData[AlignedSequence] \
---input-format AlignedDNAFASTAFormat
+qiime aligmment mafft --i-sequences plants_clean_rep_seqs.qza \
+--o-alignment plants_aligned_clean_rep-seqs.qza \
+--verbose
+```
+**Second,** you mask the alignment.
+```
+qiime alignment mask--i-alignment plants_aligned_clean_rep-seqs.qza \
+--o-masked-alignment masked_aligned_plants_clean_rep-seqs.qza \
+--verbose
+```
+**Third,** you run the phylogeny.
+```
+qiime phylogeny fasttree --i-alignment masked_aligned_plants_clean_rep-seqs.qza --o-tree fasttree_plants_only_tree.qza --verbose
+```
+When you unzip the file with `qiime tools export`, you get a `.nwk` file. This phylogeny is _unrooted_. 
+
+_**Optional,**_ rooting the phylogeny.
+
+You'll need to root the phylogeny to calculate certain diversity metrics via qiime, so I recommend doing this step. To root your tree, you could visualize it via [iTOL](https://itol.embl.de/) or something and decide on a root and then download the corresponding `.nwk` file. Or you could use qiime to root the tree. Which I did. And I selected the midpoint as the root, since Archaea and Bacteria mostly comprise the tree and they're considered having separated at the longest branch.
+
+```
+qiime phylogeny midpoint-root \
+--i-tree fasttree_plants_clean_tree.qza \
+--o-rooted-tree plants_clean_rooted_tree.qza
 ```
 
-**Next, align your sequences to the reference.**
+With this unrooted tree, you can start calculating [UniFrac distances](https://www.nature.com/articles/ismej2010133)! 
 
+### Calculating a UniFrac distance matrix and plotting this
+
+QIIME2 is pretty nifty here with their `core-metrics-phylogenetic` command. It not only calculates distance matrices by a bunch of different methods (i.e. bray curtis, jaccard, etc.), but you also get pcoa plots of these!
+
+**The inputs:**
+
+* **OTU count table** - I had to re-import this after removing some contaminating sequences, but this is that frequency counts of OTUs in each sample `.qza` table.
+* **rooted phylogeny** - The output from the step above (.
+* **sampling depth** - I recommend using the minimum number of reads in the samples you're keeping as this value. My negative controls only had like 300 reads, but we focused on keeping samples with at least 2000 reads, so I chose this as the "sampling depth" in this command.
+
+**The command:**
 ```
+qiime diversity core-metrics-phylogenetic --i-table plants_clean_otu_counts.qza --i-phylogeny plants_clean_rooted_tree.qza --p-sampling-depth 2000 --m-metadata-file plants_metadata --output-dir plants_diversity_metrics
+```
+
+**The output:**
+
+*** a directory with lots of things** - these include distance matrices and pcoa plots among others. Up to you to decide what is useful. I focused on working with the `weighted_unifrac_distance_matrix.qza` and the `weighted_unifrac_pcoa_results.qza`
+
