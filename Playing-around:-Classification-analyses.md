@@ -52,7 +52,10 @@ qiime alignment mask--i-alignment plants_aligned_clean_rep-seqs.qza \
 ```
 **Third,** you run the phylogeny.
 ```
-qiime phylogeny fasttree --i-alignment masked_aligned_plants_clean_rep-seqs.qza --o-tree fasttree_plants_only_tree.qza --verbose
+qiime phylogeny fasttree \
+--i-alignment masked_aligned_plants_clean_rep-seqs.qza \
+--o-tree fasttree_plants_only_tree.qza \
+--verbose
 ```
 When you unzip the file with `qiime tools export`, you get a `.nwk` file. This phylogeny is _unrooted_. 
 
@@ -80,7 +83,12 @@ QIIME2 is pretty nifty here with their `core-metrics-phylogenetic` command. It n
 
 **The command:**
 ```
-qiime diversity core-metrics-phylogenetic --i-table plants_clean_otu_counts.qza --i-phylogeny plants_clean_rooted_tree.qza --p-sampling-depth 2000 --m-metadata-file plants_metadata --output-dir plants_diversity_metrics
+qiime diversity core-metrics-phylogenetic \
+--i-table plants_clean_otu_counts.qza \
+--i-phylogeny plants_clean_rooted_tree.qza \
+--p-sampling-depth 2000 \
+--m-metadata-file plants_metadata \
+--output-dir plants_diversity_metrics
 ```
 
 **The output:**
