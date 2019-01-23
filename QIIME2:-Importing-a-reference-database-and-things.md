@@ -48,6 +48,8 @@ qiime tools import \
 --output-path plants_clean_rep_seq
 ```
 
+
+
 **Decontaminated OTU counts**
 
 I had to remove OTUs that corresponded to chloroplast and mitochondrial rRNA from the OTU counts table. And then I needed to convert this table from a `.tsv` to that `.qza` thing.
