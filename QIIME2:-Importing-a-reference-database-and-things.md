@@ -37,7 +37,7 @@ qiime tools import\
 --input-format AlignedDNAFASTAFormat
 ```
 
-### Importing other "things"
+## _Importing other "things"_
 **Decontaminated sample sequences**
 
 I'm working with plants and often chloroplast rRNA gets amplified with the 16S primers, as well as mitochondrial rRNA. So I removed these sequences with [seqtk](https://github.com/lh3/seqtk). Anyway, QIIME2 only recognizes this file when it is `.qza`, so I have to re-import it. Here's the command for this:
