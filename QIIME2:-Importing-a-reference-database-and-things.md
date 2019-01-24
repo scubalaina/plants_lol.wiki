@@ -14,7 +14,7 @@ And then unzipped it with the command:
 ```
 qiime tools import \
 --input-path /home/alaina/Desktop/Databases/SILVA_132_QIIME_release/rep_set/rep_set_16S_only/97/silva_132_97_16S.fna \
---type SampleData[Sequences] \
+--type FeatureData[Sequence] \
 --output-path silva132_16S.qza 
 ```
 
